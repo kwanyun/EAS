@@ -11,12 +11,14 @@
 ```bash
 bash set.sh
 ```
-* Put EAM weight and image folders to change the style
+* Download the EAM weights and images below. Run inference from the repository root. Place `params_10k.pth` in `face_fixed/` and preserve the image paths relative to that directory.
   
 #### [EAM Weight and Realistic Facial Images](https://drive.google.com/file/d/1Y5vc1yGKbyiX4NblQzGwYSjsR18htBsR/view?usp=drive_link)
 
 
-### How to inference Scripts
+### Run inference
+
+The script selects the first `--num_styles` entries in the style prompt mapping and writes PNGs to `output_test/<style_key>/`.
 ```bash
 python inference.py --num_styles 3
 ```
