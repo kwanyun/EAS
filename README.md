@@ -20,6 +20,7 @@ bash set.sh
 ```bash
 python inference.py --num_styles 3
 ```
+With `--num_styles 3`, the script selects the first three entries in `style_prompts`, in the order defined in [align_utils.py](align_utils.py).
 
 #### To change style, check align_utils.py
 
