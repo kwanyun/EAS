@@ -38,8 +38,9 @@ our codes were based on Diffusers library, ControlNet, and SDXL.
 @article{lee2025stylemm,
   title={StyleMM: Stylized 3D Morphable Face Model via Text-Driven Aligned Image Translation},
   author={Lee, Seungmi and Yun, Kwan and Noh, Junyong},
-  journal={arXiv preprint arXiv:2508.11203},
-  year={2025}
+  journal={Computer Graphics Forum},
+  year={2025},
+  doi={10.1111/cgf.70234}
 }
 ```
 
