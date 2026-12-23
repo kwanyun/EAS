@@ -25,15 +25,15 @@ style_prompts = {
 simple_neg = "grainy, messy, out of frame, shiny, greasy, clothed, t-shirts, background, frown"
 
 def get_patch(landmarks, color='lime', closed=False):
-    contour = landmarks
+    contour = list(landmarks)
     ops = [Path.MOVETO] + [Path.LINETO]*(len(contour)-1)
-    headcolor = (0, 0, 0, 0)      # Transparent fill color, if open
+    facecolor = (0, 0, 0, 0)      # Transparent fill color, if open
     if closed:
         contour.append(contour[0])
         ops.append(Path.CLOSEPOLY)
-        headcolor = color
+        facecolor = color
     path = Path(contour, ops)
-    return patches.PathPatch(path, headcolor=headcolor, edgecolor=color, lw=4)
+    return patches.PathPatch(path, facecolor=facecolor, edgecolor=color, lw=4)
 
 def conditioning_from_landmarks(landmarks, size=512):
     # Precisely control output image size
