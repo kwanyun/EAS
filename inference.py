@@ -40,7 +40,7 @@ if __name__=='__main__':
     parser.add_argument('--num_styles', type=int,default=3) 
     args = parser.parse_args()
     
-    EAM = AlignNet.from_pretrained(eam_path, use_safetensors=True, torch_dtype=torch.float16,cache_dir=cache_dir).to(device)
+    EAM = AlignNet.from_pretrained(eam_path, use_safetensors=True, torch_dtype=torch.float16).to(device)
     EAM.eval()
     pipe = ALignSDXLPipeline.from_pretrained(
         base_model_path,
@@ -48,7 +48,6 @@ if __name__=='__main__':
         use_safetensors=True,
         torch_dtype=torch.float16,
         add_watermarker=False,
-        cache_dir=cache_dir
     ).to(device)
     pipe.set_progress_bar_config(disable=True)
 
